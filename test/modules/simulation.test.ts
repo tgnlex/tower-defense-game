@@ -74,5 +74,60 @@ describe('Tower Defense Simulation', () => {
     state.lives = 0;
     expect(startNextWave(state)).toBe(false);
   });
-});
+  describe('Combat & enemy lifecycle', () => {
+    it('spawns an enemy on the first update tick of a wave', () => {
+    const state = createInitialState();
+    startNextWave(state);
 
+    updateSimulation(state, 0.016);
+
+    expect(state.enemies).toHaveLength(1);
+    expect(state.enemiesToSpawn).toBe(
+      WAVE_CONFIG.baseEnemies + WAVE_CONFIG.enemiesPerWave - 1
+    );
+  });
+  it('deducts life and marks HUD dirty when an enemy reaches the final waypoint', () => {
+    const state = createInitialState();
+    const lastWaypoint = WAYPOINTS[WAYPOINTS.length - 1];
+
+    state.enemies.push({
+      id: 1,
+      x: lastWaypoint.x - 1,
+      y: lastWaypoint.y,
+      hp: 40, 
+      maxHp: 40, 
+      speed: 100,
+      waypointIndex: WAYPOINTS.length - 1, 
+      reward: 15,
+    });
+    const hudDirty = updateSimulation(state, 0.1);
+    expect(hudDirty).toBe(true);
+    expect(state.enemies).toHaveLength(0);
+    expect(state.lives).toBe(INITIAL_STATE.lives - 1);
+  });
+  it('fires a projectile, eliminates an enemy and awards gold', () => {
+    const state = createInitialState();
+    tryBuildTower(state, buildable.col, buildable.row);
+    const tower = state.towers[0];
+    // Place a weak enemy right next to the tower
+      state.enemies.push({
+        id: 1,
+        x: tower.x + 10,
+        y: tower.y,
+        hp: 10,
+        maxHp: 40,
+        speed: 0,
+        waypointIndex: 0,
+        reward: 25,
+      });
+      const goldBeforeKill = state.gold;
+      updateSimulation(state, 0.016);
+      expect(state.projectiles).toHaveLength(1);
+      const hudDirty = updateSimulation(state, 0.05);
+      expect(hudDirty).toBe(true);
+      expect(state.enemies).toHaveLength(0);
+      expect(state.projectiles).toHaveLength(0);
+      expect(state.gold).toBe(goldBeforeKill + 25);
+    });
+  });
+});
