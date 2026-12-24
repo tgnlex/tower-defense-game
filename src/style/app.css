@@ -1,0 +1,80 @@
+:root {
+  --radius: 8px;
+}
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  color: rgb(242, 242, 242);
+  background: rgb(12, 12, 12);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+#game-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+#hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 800px;
+  background: #1e2330;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  border: 1px solid #2e3448;
+}
+
+.stats {
+  display: flex;
+  gap: 24px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+,stat span {
+  color: #38bdf8;
+}
+
+button {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background: 0.15s;
+}
+
+button:hover:not(:disabled) {
+  background: #2564eb;
+}
+
+button:disabled {
+  background: #475569;
+  cursor: not-allowed;
+}
+
+canvas {
+  background: #181b26;
+  border: 2px solid #2e3448;
+  border-radius: var(--radius);
+  cursor: crosshair;
+}
+
+.hint {
+  font-size: 0.9rem;
+  color: #934ab8;
+}
