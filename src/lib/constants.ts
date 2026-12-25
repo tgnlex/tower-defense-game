@@ -1,9 +1,17 @@
 import type { Vector2D } from './types.ts';
+import type { TowerType } from './types.ts';
+
 export const TILE_SIZE: number = 50;
 export const HALF_TILE: number = TILE_SIZE / 2;
 
 export const COLS: number = 16;
 export const ROWS: number = 12;
+
+export const CANVAS_WIDTH: number = COLS * TILE_SIZE;
+export const CANVAS_HEIGHT: number = ROWS * TILE_SIZE;
+
+export const FLAME_HALF_ARC = Math.PI / 6;
+
 export const TOWER_COST: number = 50;
 
 export const MAP_GRID: number[][] = [
@@ -57,9 +65,12 @@ export const WAVE_CONFIG = {
   speedPerWave: 14, 
   baseReward: 15,
   rewardPerWave: 5,
+  waveClearBaseBonus: 25,
+  waveClearBonusPerWave: 10
 } as const;
 
 export const RGB = {
+    slate50a35: `rgba(248, 250, 252, 0.35)`,
     slate500: 'rgba(15, 23, 42, 1)',
     slate700:'rgba(51, 65, 85, 1)',
     slate800: 'rgba(30, 41, 59, 1)',
@@ -71,5 +82,24 @@ export const RGB = {
     red500: 'rgba(239, 68, 68, 0.25)',
     rose500: 'rgba(244, 63, 94, 1)',
     green500: 'rgba(34, 197, 94, 1)',
-    yellow400: 'rgba(250, 204, 21, 1)'
+    yellow400: 'rgba(250, 204, 21, 1)',
+    orange500a28: 'rgba(249, 115, 22, 0.28)'
+} as const;
+
+export const TOWER_LIST: TowerType[] = [
+  "basic",
+  "slow",
+  "sniper",
+  "splash",
+  "laser",
+  "poison",
+  "flame"
+];
+
+export const UPGRADE_CONFIG = {
+  maxLevel: 3, 
+  costMultiplier: 0.75,
+  damageMultiplier: 1.35,
+  rangeMultiplier: 1.1, 
+  refundRate: 0.7,
 } as const;

@@ -78,3 +78,50 @@ canvas {
   font-size: 0.9rem;
   color: #934ab8;
 }
+
+#tower-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tower-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: #1e293b;
+  color: #f8fafc;
+  border: 2px solid #334155;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.tower-btn.active {
+  border-color: var(--tower-color);
+  background: #0f172a;
+}
+
+.tower-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tower-swatch {
+  display: inline-block;
+  width: 10px;
+  min-width: 10px;
+  max-width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--tower-color, #38bdf8);
+}
+
+.sell-btn.active {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+}

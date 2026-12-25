@@ -10,6 +10,7 @@
     "preview": "vite preview"
   },
   "devDependencies": {
+    "happy-dom": "^21.0.4",
     "typescript": "~6.0.2",
     "vite": "^8.2.0",
     "vitest": "^5.1.2"
